@@ -1,12 +1,47 @@
-# React + Vite
+# Mavj Quiz — сайт mavj.tj
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js, статическая сборка (`output: "export"`): `npm run build` кладёт готовый сайт в `out/`, его содержимое выкладывается на сервер.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # → out/
+npm run lint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Сайт в подпапке (например, mavj.tj/test/): `NEXT_PUBLIC_BASE_PATH=/test npm run build`.
 
-## Expanding the ESLint configuration
+## Страницы
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Адрес | Что это | Код |
+|---|---|---|
+| `/`, `/tg/`, `/en/` | главная: плитки всех операторов | `src/components/home/` |
+| `/<код>/`, `/<код>/tg/`, `/<код>/en/` | страница оператора | `src/components/quiz/` |
+| `/tcell/admin/`, `/zet/admin/` | кабинеты операторов (абоненты, подключение/отключение) | `src/components/admin/` |
+
+Коды операторов — единственное, что про операторов хранится в сайте: `src/config/operators.js`. Неизвестный адрес (`/xyz/`) → страница 404.
+
+## Данные — из API
+
+Всё содержимое страницы оператора приходит из одного публичного адреса (`src/lib/operatorPublic.js`):
+
+```
+GET https://mavj.tj/api/public/operators/{код}[?period_id=<id>]
+```
+
+- **status** решает, что рисовать: `active` — полная страница, `coming_soon` — «Скоро», остальное — «Не работаем».
+- **operator**: название, логотип, цвета (`color_active` — акцент, `color_bg` — фон блоков; из них строится вся палитра — `themeFromColors`), `rules_url` — кнопка «Регламент» (нет ссылки — нет кнопки).
+- **period / periods**: период с датами в первом экране; если периодов больше одного — переключатель, он запрашивает `?period_id=`.
+- **prizes**, **rules** (блок «Как начисляются баллы»), **top** (лидеры), **winners** / **past_winners**.
+
+Запрос делается при сборке (данные сразу в HTML) и ещё раз в браузере, так что изменения в админке (статус, цвета, призы, лидеры) видны без пересборки; лидеры обновляются раз в минуту. Если API не ответил при сборке — страница загрузит данные в браузере.
+
+Новый оператор: добавьте код в `OPERATOR_CODES` и пересоберите сайт.
+
+## Устройство страниц
+
+Страницы — серверные компоненты: текст собирается в готовый HTML. Клиентские (`"use client"`) — только части, которые зависят от свежих данных или реагируют на действия: `OperatorView` (данные API), `PointsRules` (лестница баллов), карточки на главной, меню, форма связи, кабинеты.
+
+Язык — это адрес страницы (`/tcell/tg/`), переключатель — обычные ссылки. Тексты: `src/i18n/locales/ru.json`, `tg.json`, `en.json`; на сервере — `getT(lang)`, в клиентских компонентах — `useTranslation()`. Тексты из API (названия призов, пояснение к правилам) приходят как есть.
+
+Кабинеты работают с `/api/tcell-admin` на том же домене. Для локальной разработки: `NEXT_PUBLIC_ADMIN_API_ORIGIN=https://mavj.tj`.

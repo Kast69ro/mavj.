@@ -1,38 +1,43 @@
-import QuizPage from "@/components/QuizPage";
+import QuizPage from "@/components/quiz/QuizPage";
+import HomePage from "@/components/home/HomePage";
 import I18nProvider from "@/i18n/I18nProvider";
 import { LANGUAGES, DEFAULT_LANG, EXTRA_LANGS, createI18n, sitePath } from "@/i18n/config";
 import { MESSAGES } from "@/i18n/messages";
-import { OPERATORS, MAIN_THEME } from "@/config/operators";
+import { OPERATOR_CODES, MAIN_THEME } from "@/config/operators";
 import { absoluteUrl } from "@/config/site";
+import { fetchOperator, normalizeOperatorInfo } from "@/lib/operatorPublic";
 
 /* Общая логика всех страниц:
-     /            /tg/          /en/           — основной сайт (operator = null)
-     /tcell/      /tcell/tg/    /tcell/en/     — сайт оператора                */
+     /            /tg/          /en/           — главная: выбор оператора (operator = null)
+     /tcell/      /tcell/tg/    /tcell/en/     — страница оператора (данные — из API)     */
 
-/** Первый сегмент URL: оператор (/tcell/) или язык основного сайта (/tg/) */
+/** Первый сегмент URL: оператор (/tcell/) или язык главной (/tg/) */
 export function resolveSlug(slug) {
-  return OPERATORS[slug] ? { operator: slug, lang: DEFAULT_LANG } : { operator: null, lang: slug };
+  return OPERATOR_CODES.includes(slug) ? { operator: slug, lang: DEFAULT_LANG } : { operator: null, lang: slug };
 }
 
 /** Все значения первого сегмента — для generateStaticParams */
-export const FIRST_SEGMENTS = [...Object.keys(OPERATORS), ...EXTRA_LANGS];
+export const FIRST_SEGMENTS = [...OPERATOR_CODES, ...EXTRA_LANGS];
 
-const getSite = (operator) =>
-  operator
-    ? { slug: operator, ...OPERATORS[operator] }
-    : { slug: null, name: null, regulation: null, theme: MAIN_THEME };
+/** Ответ API при сборке (запросы кешируются — на страницу, метаданные и цвет один запрос) */
+async function buildData(code) {
+  const r = await fetchOperator(code, { build: true });
+  return r.ok ? r.data : null;
+}
 
-/** title, description, canonical, hreflang и Open Graph */
-export function siteMetadata(operator, lang) {
-  const site = getSite(operator);
+/** title, description, canonical, hreflang и Open Graph. Название оператора — из API */
+export async function siteMetadata(operator, lang) {
+  const info = operator ? normalizeOperatorInfo(await buildData(operator), operator) : null;
   const { t } = createI18n(lang, MESSAGES[lang]);
-  const title = site.name ? t("meta.title", { operator: site.name }) : t("meta.mainTitle");
-  const description = site.name ? t("meta.description", { operator: site.name }) : t("meta.mainDescription");
+  const title = info ? t("meta.title", { operator: info.name }) : t("meta.mainTitle");
+  const description = info ? t("meta.description", { operator: info.name }) : t("meta.mainDescription");
   const url = absoluteUrl(sitePath(operator, lang));
 
   return {
     title,
     description,
+    /* «Скоро» и «Не работаем» в поиск не отдаём */
+    ...(info && info.kind !== "active" ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: url,
       languages: {
@@ -51,8 +56,10 @@ export function siteMetadata(operator, lang) {
   };
 }
 
-export function siteViewport(operator) {
-  return { themeColor: getSite(operator).theme.accent };
+/** Цвет браузера на телефоне — color_active оператора */
+export async function siteViewport(operator) {
+  const info = operator ? normalizeOperatorInfo(await buildData(operator), operator) : null;
+  return { themeColor: info?.colorActive ?? MAIN_THEME.accent };
 }
 
 /** Структурированные данные: название сайта и варианты написания — для поиска по «Мавч», «Мавҷ», «Mavj» */
@@ -67,14 +74,31 @@ function siteJsonLd(lang) {
   };
 }
 
-export function SitePage({ operator, lang }) {
+function Page({ lang, children }) {
   return (
     <I18nProvider lang={lang} messages={MESSAGES[lang]}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd(lang)) }}
-      />
-      <QuizPage operator={getSite(operator)} builtAt={new Date().toISOString()} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd(lang)) }} />
+      {children}
     </I18nProvider>
+  );
+}
+
+/** Главная: плитки всех операторов, данные каждого — из API при сборке (в браузере обновляются) */
+export async function HomeSitePage({ lang }) {
+  const operators = await Promise.all(OPERATOR_CODES.map(async (code) => normalizeOperatorInfo(await buildData(code), code)));
+  return (
+    <Page lang={lang}>
+      <HomePage lang={lang} initialOperators={operators} builtAt={new Date().toISOString()} />
+    </Page>
+  );
+}
+
+/** Страница оператора: ответ API на момент сборки → сразу в HTML, в браузере запрашивается заново */
+export async function SitePage({ operator, lang }) {
+  const initial = await buildData(operator);
+  return (
+    <Page lang={lang}>
+      <QuizPage code={operator} lang={lang} initial={initial} builtAt={new Date().toISOString()} />
+    </Page>
   );
 }

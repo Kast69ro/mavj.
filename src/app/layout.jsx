@@ -14,10 +14,11 @@ export const metadata = {
   title: "Mavj Quiz",
 };
 
-/* lang="ru" по умолчанию; на страницах tg/en его меняет I18nProvider */
+/* lang="ru" по умолчанию; на страницах tg/en его меняет I18nProvider.
+   data-scroll-behavior="smooth" — Next отключает плавную прокрутку на время перехода между страницами */
 export default function RootLayout({ children }) {
   return (
-    <html lang="ru" className={onest.variable}>
+    <html lang="ru" className={onest.variable} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

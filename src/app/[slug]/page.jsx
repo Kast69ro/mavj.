@@ -1,6 +1,7 @@
-import { SitePage, siteMetadata, siteViewport, resolveSlug, FIRST_SEGMENTS } from "@/lib/sitePage";
+import { SitePage, HomeSitePage, siteMetadata, siteViewport, resolveSlug, FIRST_SEGMENTS } from "@/lib/sitePage";
 
-/* /tcell/ — оператор на русском; /tg/, /en/ — основной сайт на другом языке */
+/* /tcell/ — оператор на русском; /tg/, /en/ — главная на другом языке.
+   Коды операторов — src/config/operators.js; неизвестный адрес (/xyz/) → 404 */
 
 export const dynamicParams = false;
 
@@ -20,5 +21,5 @@ export async function generateViewport({ params }) {
 
 export default async function Page({ params }) {
   const { operator, lang } = resolveSlug((await params).slug);
-  return <SitePage operator={operator} lang={lang} />;
+  return operator ? <SitePage operator={operator} lang={lang} /> : <HomeSitePage lang={lang} />;
 }

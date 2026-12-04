@@ -19,7 +19,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 7rem; /* фиксированная шапка: навигация + кнопки операторов */
+  scroll-padding-top: 4rem; /* фиксированная шапка (h-14) — якоря не уходят под неё */
 }
 
 body {

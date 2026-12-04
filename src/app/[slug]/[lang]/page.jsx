@@ -1,5 +1,5 @@
 import { SitePage, siteMetadata, siteViewport } from "@/lib/sitePage";
-import { OPERATOR_SLUGS } from "@/config/operators";
+import { OPERATOR_CODES } from "@/config/operators";
 import { EXTRA_LANGS } from "@/i18n/config";
 
 /* /tcell/tg/, /tcell/en/ — оператор на другом языке */
@@ -7,7 +7,7 @@ import { EXTRA_LANGS } from "@/i18n/config";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return OPERATOR_SLUGS.flatMap((slug) => EXTRA_LANGS.map((lang) => ({ slug, lang })));
+  return OPERATOR_CODES.flatMap((slug) => EXTRA_LANGS.map((lang) => ({ slug, lang })));
 }
 
 export async function generateMetadata({ params }) {

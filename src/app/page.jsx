@@ -1,11 +1,11 @@
-import { SitePage, siteMetadata, siteViewport } from "@/lib/sitePage";
+import { HomeSitePage, siteMetadata, siteViewport } from "@/lib/sitePage";
 import { DEFAULT_LANG } from "@/i18n/config";
 
-/* Основной сайт на русском: / */
+/* Главная на русском: / — выбор оператора */
 
-export const metadata = siteMetadata(null, DEFAULT_LANG);
-export const viewport = siteViewport(null);
+export const generateMetadata = () => siteMetadata(null, DEFAULT_LANG);
+export const generateViewport = () => siteViewport(null);
 
 export default function Page() {
-  return <SitePage operator={null} lang={DEFAULT_LANG} />;
+  return <HomeSitePage lang={DEFAULT_LANG} />;
 }

@@ -1,0 +1,56 @@
+/* Кабинет ZET — стили перенесены из исходной страницы без изменений. Правила для тегов (button, th …) — через :where(.root): изолированы, но специфичность как в исходнике.
+   .root заменяет body. Отмечено «как в браузере» — значения, которые сбрасывает preflight Tailwind. */
+.root{--brand:#f26b1d;--brand-d:#8f3a08;--brand-l:#fdeee2;--bg:#faf7fb;--card:#fff;--tx:#1f1626;--mut:#6b6275;--bd:#e5dcea;--ok:#15803d;--okbg:#dcfce7;--no:#b91c1c;--nobg:#fee2e2;
+  min-height:100vh;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+:where(.root) button,:where(.root) input,:where(.root) select{font:inherit}
+:where(.root) ::placeholder{color:#757575} /* как в браузере */
+:where(.root) header{background:var(--brand-d);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+:where(.root) header h1{font-size:17px;font-weight:bold;margin:0;flex:1;min-width:160px}
+:where(.root) header .who{font-size:13px;opacity:.85}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{background:var(--brand-l)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:var(--brand-d)}
+.btn.dng{color:var(--no);border-color:#f3c0c0}
+.btn.dng:hover{background:var(--nobg)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+:where(.root) header .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+:where(.root) header .btn:hover{background:rgba(255,255,255,.15)}
+:where(.root) main{max-width:1100px;margin:0 auto;padding:16px}
+.login{max-width:360px;margin:12vh auto 0;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:24px}
+.login h2{margin:0 0 4px;color:var(--brand);font-size:1.5em;font-weight:bold}
+.login p{margin:0 0 16px;color:var(--mut)}
+:where(.root) label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+:where(.root) input[type=text],:where(.root) input[type=password],:where(.root) input[type=search],:where(.root) select{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+:where(.root) input:focus,:where(.root) select:focus{outline:2px solid var(--brand-l);border-color:var(--brand)}
+.err{color:var(--no);font-size:13px;min-height:18px;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.card .n{font-size:24px;font-weight:700;color:var(--brand)}
+.card .l{font-size:12.5px;color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{padding:7px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);cursor:pointer}
+.tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.bar input[type=search]{flex:1;min-width:180px}
+.bar select{width:auto}
+.tw{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:auto}
+:where(.root) table{border-collapse:collapse;width:100%;min-width:640px}
+:where(.root) th,:where(.root) td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+:where(.root) th{font-size:12.5px;color:var(--mut);font-weight:600;background:#fcfafd}
+:where(.root) th.s{cursor:pointer}
+:where(.root) tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px}
+.badge.a{background:var(--okbg);color:var(--ok)}
+.badge.i{background:var(--nobg);color:var(--no)}
+.pg{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0;color:var(--mut)}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(20,10,28,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.mbox{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:420px}
+.mbox h3{margin:0 0 4px;font-size:1.17em;font-weight:bold}
+.mbox .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+:where(.root) label.chk{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13.5px}
+.chk input{margin:3px 3px 3px 4px} /* margin-top:3px из исходника + остальное как в браузере */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--brand-d);color:#fff;padding:10px 16px;border-radius:10px;z-index:20;max-width:90vw}
+@media(max-width:560px){:where(.root) main{padding:12px}.card .n{font-size:20px}}

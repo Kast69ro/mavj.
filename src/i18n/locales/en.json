@@ -10,14 +10,19 @@
   },
   "nav": {
     "prizes": "Prizes",
-    "how": "How to join",
-    "check": "My points",
+    "points": "Points",
     "winners": "Winners",
+    "how": "How to join",
     "tariff": "Pricing",
     "participate": "Join",
-    "menu": "Menu",
-    "operators": "Your operator",
-    "soon": "Coming soon"
+    "menu": "Menu"
+  },
+  "home": {
+    "title": "Choose your operator",
+    "subtitle": "The quiz runs with several mobile operators. Pick yours to see the prizes, tariffs and how to take part.",
+    "open": "Open",
+    "soon": "Coming soon",
+    "off": "Not available"
   },
   "months": [
     "January",
@@ -40,21 +45,24 @@
     "badge": "The current period draw is live",
     "title1": "Answer.",
     "title2": "Win.",
-    "subtitle": "A daily SMS quiz. Earn points and win an iPhone, Apple Watch and AirPods every period.",
-    "cta": "Join — *3033*1#",
-    "check": "Check points"
+    "subtitle": "A daily SMS quiz. Earn points and win prizes every period.",
+    "cta": "Join — *3033*1#"
   },
   "stats": {
     "currency": "TJS",
     "perDay": "per day for subscription",
     "questions": "questions per day",
-    "maxPoints": "max points per day"
+    "maxPoints": "max points per question"
   },
   "prizes": {
     "eyebrow": "Prizes of the period",
     "title": "Three prizes every period",
     "subtitle": "The prize goes to the leader of each place who reaches the points threshold. If the threshold isn't reached, the prize rolls into the jackpot.",
-    "from": "from {{value}} points"
+    "from": "from {{value}} points",
+    "titleOne": "The main prize of the period",
+    "subtitleOne": "The prize goes to the leader who reaches the points threshold. If the threshold isn't reached, the prize rolls into the jackpot.",
+    "titleMany": "Prizes every period",
+    "empty": "Prizes will be announced soon"
   },
   "how": {
     "eyebrow": "How to join",
@@ -70,42 +78,18 @@
       },
       "collect": {
         "title": "Earn points",
-        "desc": "5–10 points per correct answer, up to {{max}} a day."
+        "desc": "Points are given for correct answers — see how many in “How points are earned”."
       },
       "prize": {
         "title": "Get a prize",
-        "desc": "The top 3 of the period win an iPhone, Apple Watch and AirPods."
+        "desc": "The leaders of the period win the prizes."
       }
-    }
-  },
-  "check": {
-    "eyebrow": "My points",
-    "title": "Check your result",
-    "subtitle": "Enter the number your subscription is registered to.",
-    "phoneLabel": "Phone number",
-    "submit": "Check",
-    "phoneError": "Enter 9 digits of the number, e.g. 90 123 4567",
-    "ofFirst": "of {{value}} to 1st place",
-    "result": {
-      "first": "You're in the running for iPhone 17 Pro Max",
-      "second": "You're in the running for Apple Watch Series 11",
-      "third": "You're in the running for AirPods 4",
-      "left_one": "{{value}} point left to the AirPods threshold",
-      "left_other": "{{value}} points left to the AirPods threshold"
     }
   },
   "winners": {
     "eyebrow": "Hall of fame",
     "title": "Winners of the period",
-    "privacy": "Numbers are partially hidden for privacy.",
-    "prev": "Previous",
-    "next": "Next",
-    "dot": "Winner {{n}}",
-    "period": "Period",
-    "empty": {
-      "title": "First winners coming soon",
-      "text": "Results will be announced after the first period ends. Subscribe and earn points — your number could appear here."
-    }
+    "past": "Winners of past periods"
   },
   "tariffs": {
     "eyebrow": "Pricing",
@@ -116,8 +100,6 @@
       "per": "TJS per day",
       "items": [
         "5 questions every day",
-        "5 points per correct answer",
-        "Up to 25 points a day",
         "Entry into every period draw"
       ]
     },
@@ -126,8 +108,6 @@
       "per": "TJS per day, on request",
       "items": [
         "+9 extra questions",
-        "10 points per correct answer",
-        "+90 points a day",
         "Activated only after your confirmation"
       ]
     }
@@ -162,7 +142,8 @@
         "desc": "Send STOP to 3033 to unsubscribe at any time."
       }
     },
-    "regulation": "Rules for {{operator}} subscribers"
+    "regulation": "Rules for {{operator}} subscribers",
+    "regulationButton": "Regulation"
   },
   "contact": {
     "eyebrow": "Contact",
@@ -193,14 +174,35 @@
     "feedback": "Feedback"
   },
   "sticky": "Join — 1.60 TJS/day",
-  "phoneMock": {
-    "question": "Question 12 of 14",
-    "text": "Capital of Tajikistan?",
-    "timer": "0:42 left",
-    "a1": "Dushanbe",
-    "a2": "Khujand",
-    "a3": "Khorog",
-    "points": "Points this period",
-    "of": "of 2,000"
+  "period": {
+    "label": "Period: {{from}} – {{to}}",
+    "choose": "Period"
+  },
+  "points": {
+    "eyebrow": "Points",
+    "title": "How points are earned",
+    "subtitle": "The later you join in the period, the more points per answer. The more you already have, the fewer.",
+    "joined": "When you joined",
+    "today": "joining today",
+    "mine": "My points",
+    "standard": "per standard question",
+    "extra": "per extra question",
+    "stage": "Stage {{n}} of {{total}}",
+    "range": "{{from}} – {{to}}",
+    "rangeOpen": "{{from}} and more",
+    "colPoints": "Points earned",
+    "colStandard": "Standard question",
+    "colExtra": "Extra question",
+    "onlyCorrect": "Points only for correct answers",
+    "footnote": "Subscribers who joined before the period started count as group 1. Unsubscribing resets your points.",
+    "group": "Group {{n}}"
+  },
+  "status": {
+    "soonTitle": "Coming soon",
+    "soonText": "{{operator}} is joining the Mavj quiz soon. Please check back later.",
+    "offTitle": "We don't work with this operator yet",
+    "offText": "The Mavj quiz isn't available to {{operator}} subscribers right now.",
+    "back": "Choose an operator",
+    "error": "Couldn't load the data. Refresh the page."
   }
 }
